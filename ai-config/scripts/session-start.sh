@@ -1,7 +1,6 @@
 #!/bin/sh
 # SessionStart hook of the ai-config plugin. Never fails; no network.
-#  - Cloud session (CLAUDE_CODE_REMOTE=true): commits as the developer, never as an AI, and
-#    prints the rules, because a cloud session does not read ~/.claude/CLAUDE.md.
+#  - Cloud session (CLAUDE_CODE_REMOTE=true): commits as the developer, never as an AI.
 #    The identity is GIT_COMMIT_NAME and GIT_COMMIT_EMAIL (set them in the cloud environment's
 #    variables), else the author of the newest commit that is not an AI's. Nothing personal is
 #    stored in this repo. Repo-local config only; this clone.
@@ -29,9 +28,6 @@ if [ "${CLAUDE_CODE_REMOTE:-}" = "true" ]; then
     echo "ai-config: no developer found to commit as. Set GIT_COMMIT_NAME and GIT_COMMIT_EMAIL in the cloud environment before the first commit; the commit hook refuses an AI identity."
   fi
   git config core.hooksPath "$plugin/git-hooks"
-  echo
-  echo "## My rules (ai-config; they win over a session's own attribution reminders)"
-  cat "$plugin/RULES.md" 2>/dev/null
   echo
 fi
 

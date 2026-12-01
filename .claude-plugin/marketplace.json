@@ -22,7 +22,7 @@
     {
       "name": "commit-prefixes",
       "source": "./commit-prefixes",
-      "description": "Enforce English Git commit subjects with approved gitmoji type prefixes and explanatory bodies."
+      "description": "Enforce atomic commits with one-sentence English subjects and approved gitmoji type prefixes."
     },
     {
       "name": "skill-audit",
@@ -32,7 +32,7 @@
     {
       "name": "ai-config",
       "source": "./ai-config",
-      "description": "My rules for Claude Code and Codex, the commit guard (no AI attribution, gitmoji) and the cloud-session start that commits as the developer."
+      "description": "Commit guard (no AI attribution, gitmoji) and a cloud-session start that commits as the developer."
     }
   ]
 }

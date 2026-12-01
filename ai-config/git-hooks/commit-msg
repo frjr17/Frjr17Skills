@@ -1,5 +1,5 @@
 #!/bin/sh
-# Global commit-msg hook (aiConfig.sh sets core.hooksPath to this folder on my machines; the
+# Global commit-msg hook (Frjr17Setup's aiConfig.sh sets core.hooksPath to this folder on my machines; the
 # plugin's session start does it in cloud sessions), for me, Claude and Codex:
 #  - refuses a commit whose author or committer is an AI identity;
 #  - drops AI attribution lines and requires a gitmoji subject.

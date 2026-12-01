@@ -1,6 +1,6 @@
 {
   "name": "ai-config",
-  "version": "0.1.1",
-  "description": "My rules for Claude Code and Codex, the commit guard (no AI attribution, gitmoji subjects) and the cloud-session start that commits as the developer. No personal data: identity comes from the environment.",
+  "version": "0.2.0",
+  "description": "Commit guard (no AI author or attribution, gitmoji subjects) and a cloud-session start that commits as the developer. No personal data: identity comes from the environment.",
   "author": { "name": "frjr17" }
 }
