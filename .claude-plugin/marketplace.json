@@ -22,7 +22,7 @@
     {
       "name": "commit-prefixes",
       "source": "./commit-prefixes",
-      "description": "Enforce English Git commit subjects with approved gitmoji type prefixes and explanatory bodies."
+      "description": "Enforce atomic commits with one-sentence English subjects and approved gitmoji type prefixes."
     },
     {
       "name": "skill-audit",
