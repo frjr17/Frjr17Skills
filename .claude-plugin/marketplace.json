@@ -32,7 +32,7 @@
     {
       "name": "ai-config",
       "source": "./ai-config",
-      "description": "My rules for Claude Code and Codex, the commit guard (no AI attribution, gitmoji) and the cloud-session start that commits as the developer."
+      "description": "Commit guard (no AI attribution, gitmoji) and a cloud-session start that commits as the developer."
     }
   ]
 }
