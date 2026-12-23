@@ -33,6 +33,383 @@
       "name": "ai-config",
       "source": "./ai-config",
       "description": "Commit guard (no AI attribution, gitmoji) and a cloud-session start that commits as the developer."
+    },
+    {
+      "name": "systematic-debugging",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/obra/superpowers.git",
+        "path": "skills/systematic-debugging",
+        "sha": "522986dabe61efd8bee711a6ffe30df679cf6195"
+      },
+      "description": "Diagnose bugs, failing tests or unexpected behavior through root-cause evidence before fixing; depurar, errores y pruebas fallidas.",
+      "keywords": [
+        "engineering"
+      ]
+    },
+    {
+      "name": "test-driven-development",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/obra/superpowers.git",
+        "path": "skills/test-driven-development",
+        "sha": "522986dabe61efd8bee711a6ffe30df679cf6195"
+      },
+      "description": "Implement behavior changes with failing tests first and minimal fixes; desarrollo guiado por pruebas (TDD).",
+      "keywords": [
+        "engineering"
+      ]
+    },
+    {
+      "name": "verification-before-completion",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/obra/superpowers.git",
+        "path": "skills/verification-before-completion",
+        "sha": "522986dabe61efd8bee711a6ffe30df679cf6195"
+      },
+      "description": "Verify relevant checks and observed output before claiming a code change is complete; comprobar antes de finalizar.",
+      "keywords": [
+        "engineering"
+      ]
+    },
+    {
+      "name": "requesting-code-review",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/obra/superpowers.git",
+        "path": "skills/requesting-code-review",
+        "sha": "522986dabe61efd8bee711a6ffe30df679cf6195"
+      },
+      "description": "Review substantial changes and confirm requirements before completion; revisión de código. Use a local review if delegated agents are unavailable.",
+      "keywords": [
+        "engineering"
+      ]
+    },
+    {
+      "name": "codebase-design",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/mattpocock/skills.git",
+        "path": "skills/engineering/codebase-design",
+        "sha": "688f28b1fffc493a91d0d92f4a41ec1a8a853194"
+      },
+      "description": "Design maintainable module interfaces, seams, and refactoring opportunities; arquitectura y diseño de módulos.",
+      "keywords": [
+        "engineering"
+      ]
+    },
+    {
+      "name": "domain-modeling",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/mattpocock/skills.git",
+        "path": "skills/engineering/domain-modeling",
+        "sha": "688f28b1fffc493a91d0d92f4a41ec1a8a853194"
+      },
+      "description": "Define domain terminology, glossary and architecture decisions; modelado de dominio y ADR.",
+      "keywords": [
+        "engineering"
+      ]
+    },
+    {
+      "name": "refactor-module",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/hashicorp/agent-skills.git",
+        "path": "plugins/terraform/skills/refactor-module",
+        "sha": "5e30fa5c867ba6777c37e4206babfd08049c396f"
+      },
+      "description": "Refactor Terraform configurations into reusable infrastructure modules; refactorizar Terraform.",
+      "keywords": [
+        "devops"
+      ]
+    },
+    {
+      "name": "vercel-react-best-practices",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/vercel-labs/agent-skills.git",
+        "path": "skills/react-best-practices",
+        "sha": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+      },
+      "description": "React and Next.js implementation, rendering, data fetching and performance; componentes, rendimiento y optimización.",
+      "keywords": [
+        "engineering"
+      ]
+    },
+    {
+      "name": "playwright",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/openai/skills.git",
+        "path": "skills/.curated/playwright",
+        "sha": "49f948faa9258a0c61caceaf225e179651397431"
+      },
+      "description": "Browser workflow automation, reproducible UI tests and visual verification with Playwright; pruebas E2E.",
+      "keywords": [
+        "engineering"
+      ]
+    },
+    {
+      "name": "security-best-practices",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/openai/skills.git",
+        "path": "skills/.curated/security-best-practices",
+        "sha": "49f948faa9258a0c61caceaf225e179651397431"
+      },
+      "description": "When expressly asked for secure-by-default coding or security reviews in TypeScript/JavaScript, Python or Go; seguridad de aplicaciones.",
+      "keywords": [
+        "security"
+      ]
+    },
+    {
+      "name": "security-threat-model",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/openai/skills.git",
+        "path": "skills/.curated/security-threat-model",
+        "sha": "49f948faa9258a0c61caceaf225e179651397431"
+      },
+      "description": "When expressly asked for repository threat modeling, assets, trust boundaries and abuse paths; modelado de amenazas.",
+      "keywords": [
+        "security"
+      ]
+    },
+    {
+      "name": "differential-review",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/trailofbits/skills.git",
+        "path": "plugins/differential-review/skills/differential-review",
+        "sha": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5"
+      },
+      "description": "Security-focused review of a change, PR or diff; revisar regresiones de seguridad.",
+      "keywords": [
+        "security"
+      ]
+    },
+    {
+      "name": "variant-analysis",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/trailofbits/skills.git",
+        "path": "plugins/variant-analysis/skills/variant-analysis",
+        "sha": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5"
+      },
+      "description": "Find other instances of an already identified bug or vulnerability; buscar variantes de una vulnerabilidad.",
+      "keywords": [
+        "security"
+      ]
+    },
+    {
+      "name": "terraform-style-guide",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/hashicorp/agent-skills.git",
+        "path": "plugins/terraform/skills/terraform-style-guide",
+        "sha": "5e30fa5c867ba6777c37e4206babfd08049c396f"
+      },
+      "description": "Write or review Terraform HCL and IaC conventions; infraestructura como código.",
+      "keywords": [
+        "devops"
+      ]
+    },
+    {
+      "name": "terraform-test",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/hashicorp/agent-skills.git",
+        "path": "plugins/terraform/skills/terraform-test",
+        "sha": "5e30fa5c867ba6777c37e4206babfd08049c396f"
+      },
+      "description": "Write and review Terraform tests, preferably provider mocks; validar módulos Terraform.",
+      "keywords": [
+        "devops"
+      ]
+    },
+    {
+      "name": "terraform-policy",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/hashicorp/agent-skills.git",
+        "path": "plugins/terraform/skills/terraform-policy",
+        "sha": "5e30fa5c867ba6777c37e4206babfd08049c396f"
+      },
+      "description": "Write or test Terraform policy files and translate Sentinel policy; políticas de infraestructura.",
+      "keywords": [
+        "devops"
+      ]
+    },
+    {
+      "name": "aws-containers",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/aws/agent-toolkit-for-aws.git",
+        "path": "plugins/aws-core/skills/aws-containers",
+        "sha": "854f7d923d2a5f61457c5df69d52f254afc3e476"
+      },
+      "description": "Plan or troubleshoot AWS EKS, ECS, Fargate, Express Mode and ECR container workloads; contenedores AWS.",
+      "keywords": [
+        "devops"
+      ]
+    },
+    {
+      "name": "aws-security",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/aws/agent-toolkit-for-aws.git",
+        "path": "plugins/aws-core/skills/aws-security",
+        "sha": "854f7d923d2a5f61457c5df69d52f254afc3e476"
+      },
+      "description": "Review AWS security service controls, findings and configurations (WAF, GuardDuty, Inspector, security logging); seguridad en AWS.",
+      "keywords": [
+        "security"
+      ]
+    },
+    {
+      "name": "aws-iam",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/aws/agent-toolkit-for-aws.git",
+        "path": "plugins/aws-core/skills/aws-iam",
+        "sha": "854f7d923d2a5f61457c5df69d52f254afc3e476"
+      },
+      "description": "Review AWS IAM policies, roles and permission boundaries; identidad y privilegios AWS.",
+      "keywords": [
+        "security"
+      ]
+    },
+    {
+      "name": "aws-networking",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/aws/agent-toolkit-for-aws.git",
+        "path": "plugins/aws-core/skills/aws-networking",
+        "sha": "854f7d923d2a5f61457c5df69d52f254afc3e476"
+      },
+      "description": "Advise on AWS DNS, CDN, hybrid connectivity and network security; redes AWS. Use only approved local or official references.",
+      "keywords": [
+        "devops"
+      ]
+    },
+    {
+      "name": "aws-database",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/aws/agent-toolkit-for-aws.git",
+        "path": "plugins/aws-core/skills/aws-database",
+        "sha": "854f7d923d2a5f61457c5df69d52f254afc3e476"
+      },
+      "description": "Compare and select AWS database services; bases de datos AWS. Use only approved local or official references.",
+      "keywords": [
+        "devops"
+      ]
+    },
+    {
+      "name": "web-design-guidelines",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/vercel-labs/agent-skills.git",
+        "path": "skills/web-design-guidelines",
+        "sha": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+      },
+      "description": "Audit an existing frontend for accessibility and interface best practices; revisar accesibilidad y UX.",
+      "keywords": [
+        "design"
+      ]
+    },
+    {
+      "name": "canvas-design",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/anthropics/skills.git",
+        "path": "skills/canvas-design",
+        "sha": "719bc4d770751e89b8937629f83a2f87bcdef070"
+      },
+      "description": "Create original static artwork, posters or editorial graphic compositions; diseño gráfico y carteles.",
+      "keywords": [
+        "design"
+      ]
+    },
+    {
+      "name": "brand-design",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/langchain-ai/design-agent.git",
+        "path": "skills/brand-design",
+        "sha": "b9661f5bd5fc688dcd9bed37aca62002877d4e0f"
+      },
+      "description": "Judge visual brand identity and asset composition using a supplied brand pack; identidad visual y consistencia.",
+      "keywords": [
+        "design"
+      ]
+    },
+    {
+      "name": "brand-voice-pass",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/microsoft/cat-agent-skills.git",
+        "path": "submissions/brand-voice-pass",
+        "sha": "00aec0a5a4a69417b52e60a35785104a87dde729"
+      },
+      "description": "Adapt draft prose to supplied personal or brand voice, audience and locale without inventing facts; tono personal y marca.",
+      "keywords": [
+        "communication"
+      ]
+    },
+    {
+      "name": "brand-voice-enforcement",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/anthropics/knowledge-work-plugins.git",
+        "path": "partner-built/brand-voice/skills/brand-voice-enforcement",
+        "sha": "cda82fc853026cda5cfac488ea6d931cf5c89859"
+      },
+      "description": "Apply existing brand voice guidelines to explicitly branded emails, proposals and social posts; aplicar voz de marca.",
+      "keywords": [
+        "communication"
+      ]
+    },
+    {
+      "name": "guideline-generation",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/anthropics/knowledge-work-plugins.git",
+        "path": "partner-built/brand-voice/skills/guideline-generation",
+        "sha": "cda82fc853026cda5cfac488ea6d931cf5c89859"
+      },
+      "description": "Extract brand voice guidelines from provided writing or transcripts; crear guía de tono de marca.",
+      "keywords": [
+        "communication"
+      ]
+    },
+    {
+      "name": "speech",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/openai/skills.git",
+        "path": "skills/.curated/speech",
+        "sha": "49f948faa9258a0c61caceaf225e179651397431"
+      },
+      "description": "OpenAI text-to-speech and voiceover guidance for requested narration; locución, voz natural y entonación.",
+      "keywords": [
+        "communication"
+      ]
+    },
+    {
+      "name": "elevenlabs-agents",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/elevenlabs/skills.git",
+        "path": "agents",
+        "sha": "0b96c4747da23706eb3dcd1a305f3424417d3c10"
+      },
+      "description": "Build an ElevenLabs conversational voice agent; asistentes de voz. Never publish or create remote resources without approval.",
+      "keywords": [
+        "communication"
+      ]
     }
   ]
 }
