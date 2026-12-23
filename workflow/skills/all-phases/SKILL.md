@@ -37,6 +37,9 @@ Same rules as `/phase`:
 - Keep seed/demo data able to show the new feature.
 - While working, run only the tests that cover what you changed.
 
+Before closing a phase, have its diff reviewed once by a fresh agent, as `/phase` describes: one
+round, correctness and requirements only, findings verified before you fix them.
+
 A phase is done when every step is committed, the working tree is clean, lint, types, unit
 tests and build pass, and the plan's Status (phase → done, commits) and the repo's decision and
 validation docs are updated, with a last `📝 docs` commit if they changed. Then go straight on
