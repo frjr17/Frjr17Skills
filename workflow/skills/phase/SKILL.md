@@ -35,9 +35,13 @@ Input: $ARGUMENTS — a phase ID (`P3`), a range (`F3..F5`, run them back to bac
 1. Every step committed; the working tree is clean.
 2. The repo's checks pass: lint, types, unit tests, build, plus rules or E2E suites if the repo
    has them. Report the numbers (tests passed/skipped).
-3. Docs updated: the plan's Status (phase → done, commits), decisions with their reasons, what
+3. The phase's diff reviewed once by a fresh agent that didn't write it (yourself, rereading the
+   diff, if agents aren't available), against the phase's steps and acceptance criteria. Ask only
+   for gaps in correctness or requirements, not style. Verify each finding, fix the real ones in
+   scope, re-run only the checks those fixes touch, and don't start a second round.
+4. Docs updated: the plan's Status (phase → done, commits), decisions with their reasons, what
    was verified and what wasn't (the repo's DECISIONS/VALIDATION docs or equivalents).
-4. A last `📝 docs` commit if step 3 changed anything.
+5. A last `📝 docs` commit if step 4 changed anything.
 
 ## Reply and stop
 
