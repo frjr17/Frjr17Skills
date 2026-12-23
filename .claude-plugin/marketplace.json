@@ -410,6 +410,16 @@
       "keywords": [
         "communication"
       ]
+    },
+    {
+      "name": "pin-check",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/frjr17/Frjr17Skills.git",
+        "path": "commit-prefixes/skills/commit-prefixes",
+        "sha": "0c6d764afff7ecae62cac244332cd308368e4605"
+      },
+      "description": "Temporary test: is the commit pin honored?"
     }
   ]
 }
