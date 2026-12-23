@@ -23,6 +23,16 @@ Agent Skills marketplace. Ships:
 
 Then `/harden-web-security` in Claude Code, or just ask to "harden security" / "run a security review". For the compliance skill: `/panama-tech-compliance`, or ask about "Ley 81", "protección de datos", "factura electrónica", or "cumplimiento legal en Panamá". Update later with `/plugin update`.
 
+## Install in Claude chat and Cowork (claude.ai)
+
+1. Settings › Capabilities: turn on **Code execution and file creation**.
+2. claude.ai/plugins › **Add** › **Add marketplace**: `frjr17/Frjr17Skills`, then turn on
+   **Sync automatically** so every push to `master` reaches chat.
+3. Install the plugins you want. `ai-config` only carries hooks, so it does nothing in chat.
+
+The same marketplace also offers the catalog skills listed in `chat-skills.txt` (see
+[Curated third-party skills in Claude chat](#curated-third-party-skills-in-claude-chat)).
+
 ## Install — Option A: plain clone (any tool that reads the Agent Skills format)
 
 ```bash
@@ -129,3 +139,26 @@ the sources and any blocked findings before approving changes to the catalog.
 See [the Agent Skills specification](https://agentskills.io/), [Claude Code skill docs](https://code.claude.com/docs/en/skills),
 [Codex skill evaluation guidance](https://developers.openai.com/blog/eval-skills) and
 [Cisco scanner results/exit codes](https://cisco-ai-defense.github.io/docs/skill-scanner/results-and-tuning).
+
+## Curated third-party skills in Claude chat
+
+`sync-skills.py` installs the catalog only on a machine, so Claude chat and Cowork never see it.
+To offer a catalog skill there, add its name to `chat-skills.txt` and regenerate the marketplace:
+
+```bash
+python3 scripts/build-marketplace.py
+```
+
+Each pick becomes a marketplace entry with a `git-subdir` source: the upstream skill folder at the
+commit `skills.lock.json` pins. Nothing upstream is copied into this repo, and a new pin reaches
+chat only when the lock changes. First-party entries are left as they are.
+
+- CI (`.github/workflows/chat-marketplace.yml`) fails when `marketplace.json` doesn't match
+  `chat-skills.txt`, and runs `build-marketplace.py --scan`: it fetches each pick at its pin,
+  checks that it loads in claude.ai as a single skill (root `SKILL.md`, a valid name, no `bin/`,
+  hooks or MCP servers) and scans it with the pinned Cisco scanner (MEDIUM or above fails).
+- Chat gets the upstream `SKILL.md` as is: not the bilingual adapter description, and not the
+  catalog's explicit-only policy. Skills that need a CLI, a browser or an API key (Playwright,
+  speech, ElevenLabs) may only partly work in a chat sandbox.
+- In Claude Code, a skill installed from this marketplace can duplicate the adapter that
+  `sync-skills.py` links. Keep one: `skill-audit` reports duplicates.

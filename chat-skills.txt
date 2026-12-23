@@ -1,0 +1,53 @@
+# Catalog skills (skills.lock.json) to offer in Claude chat and Cowork through this marketplace.
+# One name per line; '#' starts a comment. After editing, run:
+#   python3 scripts/build-marketplace.py
+# CI checks that marketplace.json matches this list and scans every pick at its pinned commit.
+
+# Development
+systematic-debugging
+test-driven-development
+verification-before-completion
+requesting-code-review
+codebase-design
+domain-modeling
+refactor-module
+vercel-react-best-practices
+playwright
+
+# Security
+security-best-practices
+security-threat-model
+differential-review
+variant-analysis
+
+# Terraform
+terraform-style-guide
+terraform-test
+terraform-policy
+
+# AWS
+aws-containers
+aws-security
+aws-iam
+aws-networking
+aws-database
+
+# Design
+web-design-guidelines
+canvas-design
+brand-design
+# The purvanshi/design-skills folders name their skills with underscores (design_poster, ...),
+# which claude.ai rejects, and the repo has no license to copy a fixed version here.
+# design-poster
+# design-logo
+# design-flyer
+# design-instagram-posts
+# design-brochure
+# design-social-media
+
+# Writing and voice
+brand-voice-pass
+brand-voice-enforcement
+guideline-generation
+speech
+elevenlabs-agents
