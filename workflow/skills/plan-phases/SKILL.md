@@ -16,6 +16,9 @@ security, simplicity…).
 - Read the repo's `AGENTS.md`, its docs map, the current code that the work touches, and the
   proposal if there is one. Check `git log` and any existing `docs/PLAN*.md` so the plan starts
   from what is really there.
+- Inspect available skill descriptions and select only those relevant to the goal.
+  Use their guidance for planning; do not execute implementation or explicit-only skills
+  unless the user invoked them. Use skill-audit when selection is ambiguous.
 - For a review, judge it as a senior specialist in that area would, and be critical: list
   every real problem with its evidence (file, measurement, screen), not generic advice.
 
@@ -27,7 +30,8 @@ Sections, in this order:
 2. **Status** — a table: phase, state (todo / in progress / done), commits. `/phase` updates it.
 3. **Phases** — IDs with one letter and a number (P1, P2… or the letter the repo already uses).
    Each phase: goal; steps (one step = one commit); acceptance criteria a user can check;
-   validation commands; what it changes in stored data (schema/migrations) if anything.
+   validation commands; relevant skills (and explicit-only prerequisites); what it changes
+   in stored data (schema/migrations) if anything.
    Order them so every phase leaves the app working and releasable.
 4. **Decisions** — table Q1…Qn: question, options, my recommendation and why, answer (empty).
    Only questions whose answer changes the work; defaults I can choose myself go in the plan

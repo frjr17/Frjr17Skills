@@ -24,6 +24,10 @@ Input: $ARGUMENTS — optional; names the plan when `docs/` holds more than one 
 
 ## Each phase
 
+Reassess the current phase against available skill descriptions and the plan's skill suggestions.
+Load relevant automatic skills in dependency order; use skill-audit if needed. Ask before
+explicit-only skills are invoked. Never bypass a review, scope or side-effect gate.
+
 Same rules as `/phase`:
 
 - One commit per step, gitmoji subject in English, without asking. No AI attribution.

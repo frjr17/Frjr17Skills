@@ -37,6 +37,20 @@ Read only the section for the surface you're running in.
   report both paths.
 - To install: copy the folder into one of the paths above, or `/plugin install`.
 
+## Codex
+
+| Path | Scope |
+|---|---|
+| `~/.agents/skills/<name>/SKILL.md` | Personal, all projects |
+| `.agents/skills/<name>/SKILL.md` | Project |
+| `~/.codex/skills/<name>/SKILL.md` | Legacy personal / existing Frjr17 links |
+
+- Prefer skills actually exposed by the active runtime. Use only Codex roots for its disk inventory.
+- Check `agents/openai.yaml` for `policy.allow_implicit_invocation: false`; these skills must be
+  invoked explicitly using their `$name`, not selected automatically.
+- Frjr17's external catalog is not itself an enabled list: only linked skills that passed
+  synchronization and the scan gate are installed.
+
 ## Frontmatter fields that change the recommendation
 
 - `disable-model-invocation: true` → Claude never auto-triggers it. Recommend it as a

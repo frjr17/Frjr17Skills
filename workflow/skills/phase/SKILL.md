@@ -16,6 +16,10 @@ Input: $ARGUMENTS — a phase ID (`P3`), a range (`F3..F5`, run them back to bac
   steps and acceptance criteria. Read the repo's `AGENTS.md` for its commands and rules.
 - If the plan has unanswered decisions this phase depends on, ask them first, with your
   recommendation.
+- Reassess this phase's requirements against available skill descriptions and the plan's
+  skill suggestions. Load only relevant automatic skills in dependency order. Ask the user
+  to invoke any necessary explicit-only skill; a plan does not approve its side effects.
+  Use skill-audit when selection is unclear.
 - Check the branch. On `main`, `master` or `develop`, stop and ask which branch to use.
 
 ## Doing the work

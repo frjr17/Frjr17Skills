@@ -1,0 +1,4 @@
+interface:
+  display_name: "plan-phases"
+policy:
+  allow_implicit_invocation: false
