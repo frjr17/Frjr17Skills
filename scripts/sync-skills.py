@@ -90,7 +90,7 @@ def fetch_commit(cache, entry):
         git(None, "init", "--bare", "--quiet", str(repo))
     sha = entry["commit"]
     try:
-        git(repo, "cat-file", "-e", sha + "^{commit}", capture=True)
+        git(repo, "rev-parse", "--verify", "--quiet", sha + "^{commit}", capture=True)
     except subprocess.CalledProcessError:
         git(repo, "fetch", "--quiet", "--no-tags", "--depth=1",
             "https://github.com/" + entry["repo"] + ".git", sha)
@@ -142,7 +142,10 @@ def scanner_command(manifest, override):
     if not uvx:
         raise ValueError("uvx not found; install uv, or provide a trusted local scanner via --scanner")
     scanner = manifest["scanner"]
-    return [uvx, "--from", f'{scanner["package"]}=={scanner["version"]}', "skill-scanner"]
+    # The scanner's ONNX Runtime dependency does not support Python 3.15.
+    # Use a separate, compatible interpreter rather than changing system Python.
+    return [uvx, "--python", "3.12", "--from",
+            f'{scanner["package"]}=={scanner["version"]}', "skill-scanner"]
 
 
 def scan_skill(command, path, report):
@@ -240,6 +243,13 @@ def install(manifest, cache, roots, override=None):
     # Remove only our links so revoked pins and failed scans never stay discoverable.
     clear_managed(roots, active)
     scanner = scanner_command(manifest, override)
+    try:
+        # Resolve/install the pinned tool once before starting any skill downloads.
+        run(scanner + ["--help"], capture=True, timeout=300)
+    except (OSError, subprocess.SubprocessError) as exc:
+        print(f"External skills not enabled: scanner startup failed: {exc}",
+              file=sys.stderr, flush=True)
+        return 1
     cache.mkdir(parents=True, exist_ok=True)
     failed = []
     for entry in manifest["skills"]:
@@ -252,8 +262,10 @@ def install(manifest, cache, roots, override=None):
                     raise ValueError("skill already exists; left untouched")
                 repo = fetch_commit(cache, entry)
                 prefix = entry.get("paths", {}).get(agent, entry["path"])
-                archive = git(repo, "archive", "--format=tar", entry["commit"],
-                              prefix, capture=True)
+                # Archive the selected tree directly, so repository-level ZIP
+                # export-ignore rules do not hide the native skill directory.
+                archive = git(repo, "archive", "--format=tar", "--prefix=" + prefix + "/",
+                              entry["commit"] + ":" + prefix, capture=True)
                 with tempfile.TemporaryDirectory(prefix="stage-", dir=cache) as stage:
                     path = Path(stage) / name
                     path.mkdir()
