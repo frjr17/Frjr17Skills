@@ -1,0 +1,54 @@
+name: Chat marketplace
+
+on:
+  pull_request:
+    paths:
+      - chat-skills.txt
+      - skills.lock.json
+      - .claude-plugin/marketplace.json
+      - scripts/**
+      - tests/**
+      - .github/workflows/chat-marketplace.yml
+  push:
+    branches: [master]
+    paths:
+      - chat-skills.txt
+      - skills.lock.json
+      - .claude-plugin/marketplace.json
+      - scripts/**
+      - tests/**
+      - .github/workflows/chat-marketplace.yml
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Run tests and check marketplace.json
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.12"
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Check marketplace.json matches chat-skills.txt
+        run: python3 scripts/build-marketplace.py --check
+
+  scan:
+    name: Scan chat skills at their pins
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Check each pick loads as one skill and passes the pinned scanner
+        run: python3 scripts/build-marketplace.py --scan
