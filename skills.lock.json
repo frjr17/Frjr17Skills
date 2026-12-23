@@ -1,0 +1,643 @@
+{
+  "schema": 1,
+  "scanner": {
+    "package": "cisco-ai-skill-scanner",
+    "version": "2.3.4"
+  },
+  "skills": [
+    {
+      "name": "systematic-debugging",
+      "category": "engineering",
+      "repo": "obra/superpowers",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "path": "skills/systematic-debugging",
+      "description": "Diagnose bugs, failing tests or unexpected behavior through root-cause evidence before fixing; depurar, errores y pruebas fallidas.",
+      "invocation": "automatic",
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "name": "test-driven-development",
+      "category": "engineering",
+      "repo": "obra/superpowers",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "path": "skills/test-driven-development",
+      "description": "Implement behavior changes with failing tests first and minimal fixes; desarrollo guiado por pruebas (TDD).",
+      "invocation": "automatic",
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "name": "verification-before-completion",
+      "category": "engineering",
+      "repo": "obra/superpowers",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "path": "skills/verification-before-completion",
+      "description": "Verify relevant checks and observed output before claiming a code change is complete; comprobar antes de finalizar.",
+      "invocation": "automatic",
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "name": "requesting-code-review",
+      "category": "engineering",
+      "repo": "obra/superpowers",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "path": "skills/requesting-code-review",
+      "description": "Review substantial changes and confirm requirements before completion; revisión de código. Use a local review if delegated agents are unavailable.",
+      "invocation": "automatic",
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "name": "improve-codebase-architecture",
+      "category": "engineering",
+      "repo": "mattpocock/skills",
+      "commit": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+      "path": "skills/engineering/improve-codebase-architecture",
+      "description": "Explicit architecture assessment and module improvement proposals; revisión de arquitectura.",
+      "invocation": "explicit",
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "name": "codebase-design",
+      "category": "engineering",
+      "repo": "mattpocock/skills",
+      "commit": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+      "path": "skills/engineering/codebase-design",
+      "description": "Design maintainable module interfaces, seams, and refactoring opportunities; arquitectura y diseño de módulos.",
+      "invocation": "automatic",
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "name": "domain-modeling",
+      "category": "engineering",
+      "repo": "mattpocock/skills",
+      "commit": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+      "path": "skills/engineering/domain-modeling",
+      "description": "Define domain terminology, glossary and architecture decisions; modelado de dominio y ADR.",
+      "invocation": "automatic",
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "name": "vercel-react-best-practices",
+      "category": "engineering",
+      "repo": "vercel-labs/agent-skills",
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "path": "skills/react-best-practices",
+      "description": "React and Next.js implementation, rendering, data fetching and performance; componentes, rendimiento y optimización.",
+      "invocation": "automatic",
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "name": "web-design-guidelines",
+      "category": "design",
+      "repo": "vercel-labs/agent-skills",
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "path": "skills/web-design-guidelines",
+      "description": "Audit an existing frontend for accessibility and interface best practices; revisar accesibilidad y UX.",
+      "invocation": "automatic",
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "name": "security-best-practices",
+      "category": "security",
+      "repo": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/security-best-practices",
+      "description": "When expressly asked for secure-by-default coding or security reviews in TypeScript/JavaScript, Python or Go; seguridad de aplicaciones.",
+      "invocation": "automatic",
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "name": "security-threat-model",
+      "category": "security",
+      "repo": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/security-threat-model",
+      "description": "When expressly asked for repository threat modeling, assets, trust boundaries and abuse paths; modelado de amenazas.",
+      "invocation": "automatic",
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "name": "speech",
+      "category": "communication",
+      "repo": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/speech",
+      "description": "OpenAI text-to-speech and voiceover guidance for requested narration; locución, voz natural y entonación.",
+      "invocation": "automatic",
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "name": "playwright",
+      "category": "engineering",
+      "repo": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/playwright",
+      "description": "Browser workflow automation, reproducible UI tests and visual verification with Playwright; pruebas E2E.",
+      "invocation": "automatic",
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "name": "terraform-style-guide",
+      "category": "devops",
+      "repo": "hashicorp/agent-skills",
+      "commit": "5e30fa5c867ba6777c37e4206babfd08049c396f",
+      "path": "plugins/terraform/skills/terraform-style-guide",
+      "description": "Write or review Terraform HCL and IaC conventions; infraestructura como código.",
+      "invocation": "automatic",
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "name": "terraform-test",
+      "category": "devops",
+      "repo": "hashicorp/agent-skills",
+      "commit": "5e30fa5c867ba6777c37e4206babfd08049c396f",
+      "path": "plugins/terraform/skills/terraform-test",
+      "description": "Write and review Terraform tests, preferably provider mocks; validar módulos Terraform.",
+      "invocation": "automatic",
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "name": "refactor-module",
+      "category": "devops",
+      "repo": "hashicorp/agent-skills",
+      "commit": "5e30fa5c867ba6777c37e4206babfd08049c396f",
+      "path": "plugins/terraform/skills/refactor-module",
+      "description": "Refactor Terraform configurations into reusable infrastructure modules; refactorizar Terraform.",
+      "invocation": "automatic",
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "name": "terraform-policy",
+      "category": "devops",
+      "repo": "hashicorp/agent-skills",
+      "commit": "5e30fa5c867ba6777c37e4206babfd08049c396f",
+      "path": "plugins/terraform/skills/terraform-policy",
+      "description": "Write or test Terraform policy files and translate Sentinel policy; políticas de infraestructura.",
+      "invocation": "automatic",
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "name": "aws-containers",
+      "category": "devops",
+      "repo": "aws/agent-toolkit-for-aws",
+      "commit": "854f7d923d2a5f61457c5df69d52f254afc3e476",
+      "path": "plugins/aws-core/skills/aws-containers",
+      "description": "Plan or troubleshoot AWS EKS, ECS, Fargate, Express Mode and ECR container workloads; contenedores AWS.",
+      "invocation": "automatic",
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "name": "aws-deployment",
+      "category": "devops",
+      "repo": "aws/agent-toolkit-for-aws",
+      "commit": "854f7d923d2a5f61457c5df69d52f254afc3e476",
+      "path": "plugins/aws-core/skills/aws-deployment",
+      "description": "Plan AWS CodePipeline, CodeBuild and CodeDeploy CI/CD; despliegue y pipelines AWS.",
+      "invocation": "automatic",
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "name": "aws-security",
+      "category": "security",
+      "repo": "aws/agent-toolkit-for-aws",
+      "commit": "854f7d923d2a5f61457c5df69d52f254afc3e476",
+      "path": "plugins/aws-core/skills/aws-security",
+      "description": "Review AWS security service controls, findings and configurations (WAF, GuardDuty, Inspector, security logging); seguridad en AWS.",
+      "invocation": "automatic",
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "name": "aws-observability",
+      "category": "devops",
+      "repo": "aws/agent-toolkit-for-aws",
+      "commit": "854f7d923d2a5f61457c5df69d52f254afc3e476",
+      "path": "plugins/aws-core/skills/aws-observability",
+      "description": "Diagnose AWS CloudWatch observability, metrics, logs and tracing; observabilidad y diagnóstico.",
+      "invocation": "automatic",
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "name": "aws-iam",
+      "category": "security",
+      "repo": "aws/agent-toolkit-for-aws",
+      "commit": "854f7d923d2a5f61457c5df69d52f254afc3e476",
+      "path": "plugins/aws-core/skills/aws-iam",
+      "description": "Review AWS IAM policies, roles and permission boundaries; identidad y privilegios AWS.",
+      "invocation": "automatic",
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "name": "aws-well-architected-review",
+      "category": "devops",
+      "repo": "aws/agent-toolkit-for-aws",
+      "commit": "854f7d923d2a5f61457c5df69d52f254afc3e476",
+      "path": "plugins/aws-core/skills/aws-well-architected-review",
+      "description": "Assess an AWS workload against Well-Architected pillars; revisión de arquitectura cloud.",
+      "invocation": "automatic",
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "name": "aws-networking",
+      "category": "devops",
+      "repo": "aws/agent-toolkit-for-aws",
+      "commit": "854f7d923d2a5f61457c5df69d52f254afc3e476",
+      "path": "plugins/aws-core/skills/aws-networking",
+      "description": "Advise on AWS DNS, CDN, hybrid connectivity and network security; redes AWS. Use only approved local or official references.",
+      "invocation": "automatic",
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "name": "aws-database",
+      "category": "devops",
+      "repo": "aws/agent-toolkit-for-aws",
+      "commit": "854f7d923d2a5f61457c5df69d52f254afc3e476",
+      "path": "plugins/aws-core/skills/aws-database",
+      "description": "Compare and select AWS database services; bases de datos AWS. Use only approved local or official references.",
+      "invocation": "automatic",
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "name": "differential-review",
+      "category": "security",
+      "repo": "trailofbits/skills",
+      "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+      "path": "plugins/differential-review/skills/differential-review",
+      "description": "Security-focused review of a change, PR or diff; revisar regresiones de seguridad.",
+      "invocation": "automatic",
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "name": "variant-analysis",
+      "category": "security",
+      "repo": "trailofbits/skills",
+      "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+      "path": "plugins/variant-analysis/skills/variant-analysis",
+      "description": "Find other instances of an already identified bug or vulnerability; buscar variantes de una vulnerabilidad.",
+      "invocation": "automatic",
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "name": "codeql",
+      "category": "security",
+      "repo": "trailofbits/skills",
+      "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+      "path": "plugins/static-analysis/skills/codeql",
+      "description": "When asked for CodeQL or dataflow SAST analysis; análisis estático CodeQL.",
+      "invocation": "automatic",
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "name": "semgrep",
+      "category": "security",
+      "repo": "trailofbits/skills",
+      "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+      "path": "plugins/static-analysis/skills/semgrep",
+      "description": "When asked for Semgrep or a static vulnerability scan; análisis estático Semgrep.",
+      "invocation": "automatic",
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "name": "sarif-parsing",
+      "category": "security",
+      "repo": "trailofbits/skills",
+      "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+      "path": "plugins/static-analysis/skills/sarif-parsing",
+      "description": "Parse, deduplicate and triage existing SARIF findings; revisar resultados SARIF.",
+      "invocation": "automatic",
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "name": "agentic-actions-auditor",
+      "category": "security",
+      "repo": "trailofbits/skills",
+      "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+      "path": "plugins/agentic-actions-auditor/skills/agentic-actions-auditor",
+      "description": "Audit AI agent integrations within GitHub Actions for prompt injection and unsafe permissions; seguridad CI/CD agentic.",
+      "invocation": "automatic",
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "name": "frontend-design",
+      "category": "design",
+      "repo": "anthropics/skills",
+      "commit": "719bc4d770751e89b8937629f83a2f87bcdef070",
+      "path": "skills/frontend-design",
+      "description": "Art direction for a distinctive new or redesigned web UI; diseño de interfaz no genérico.",
+      "invocation": "automatic",
+      "agents": [
+        "codex"
+      ]
+    },
+    {
+      "name": "canvas-design",
+      "category": "design",
+      "repo": "anthropics/skills",
+      "commit": "719bc4d770751e89b8937629f83a2f87bcdef070",
+      "path": "skills/canvas-design",
+      "description": "Create original static artwork, posters or editorial graphic compositions; diseño gráfico y carteles.",
+      "invocation": "automatic",
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "name": "design-poster",
+      "category": "design",
+      "repo": "purvanshi/design-skills",
+      "commit": "7ce2c3ea707f8f9905bc0efeaa0b54ef2c27ff74",
+      "path": ".claude/skills/poster",
+      "description": "Apply LICA layout guidance to poster design or critique; composición y carteles.",
+      "invocation": "automatic",
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "name": "design-logo",
+      "category": "design",
+      "repo": "purvanshi/design-skills",
+      "commit": "7ce2c3ea707f8f9905bc0efeaa0b54ef2c27ff74",
+      "path": ".claude/skills/logo",
+      "description": "Apply LICA composition guidance to original logo design or critique; identidad y logotipos.",
+      "invocation": "automatic",
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "name": "design-flyer",
+      "category": "design",
+      "repo": "purvanshi/design-skills",
+      "commit": "7ce2c3ea707f8f9905bc0efeaa0b54ef2c27ff74",
+      "path": ".claude/skills/flyer",
+      "description": "Apply LICA layout guidance to flyers; folletos y volantes.",
+      "invocation": "automatic",
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "name": "design-instagram-posts",
+      "category": "design",
+      "repo": "purvanshi/design-skills",
+      "commit": "7ce2c3ea707f8f9905bc0efeaa0b54ef2c27ff74",
+      "path": ".claude/skills/instagram-posts",
+      "description": "Apply LICA visual composition to Instagram posts; diseño de publicaciones de Instagram.",
+      "invocation": "automatic",
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "name": "design-brochure",
+      "category": "design",
+      "repo": "purvanshi/design-skills",
+      "commit": "7ce2c3ea707f8f9905bc0efeaa0b54ef2c27ff74",
+      "path": ".claude/skills/brochure",
+      "description": "Apply LICA composition to printed or digital brochures; diseño de folletos.",
+      "invocation": "automatic",
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "name": "design-social-media",
+      "category": "design",
+      "repo": "purvanshi/design-skills",
+      "commit": "7ce2c3ea707f8f9905bc0efeaa0b54ef2c27ff74",
+      "path": ".claude/skills/social-media",
+      "description": "Apply LICA guidance to social media graphics; diseño gráfico para redes sociales.",
+      "invocation": "automatic",
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "name": "brand-design",
+      "category": "design",
+      "repo": "langchain-ai/design-agent",
+      "commit": "b9661f5bd5fc688dcd9bed37aca62002877d4e0f",
+      "path": "skills/brand-design",
+      "description": "Judge visual brand identity and asset composition using a supplied brand pack; identidad visual y consistencia.",
+      "invocation": "automatic",
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "name": "humanizer",
+      "category": "communication",
+      "repo": "blader/humanizer",
+      "commit": "772ddef05eaca885ea74a24eb3ff56c96a200a3b",
+      "path": "skills/humanizer",
+      "description": "Edit AI-sounding prose into natural, specific writing while preserving facts, intended meaning and language; humanizar texto.",
+      "invocation": "automatic",
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "name": "brand-voice-pass",
+      "category": "communication",
+      "repo": "microsoft/cat-agent-skills",
+      "commit": "00aec0a5a4a69417b52e60a35785104a87dde729",
+      "path": "submissions/brand-voice-pass",
+      "description": "Adapt draft prose to supplied personal or brand voice, audience and locale without inventing facts; tono personal y marca.",
+      "invocation": "automatic",
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "name": "brand-voice",
+      "category": "communication",
+      "repo": "cofoundy/brand-skills",
+      "commit": "a2d91bf1932ccc1856a95f9f7b00f56e4e59ee93",
+      "path": "skills/brand-voice",
+      "description": "Explicitly define a brand's verbal identity and voice guide; tono de marca.",
+      "invocation": "explicit",
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "name": "brand-voice-enforcement",
+      "category": "communication",
+      "repo": "anthropics/knowledge-work-plugins",
+      "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859",
+      "path": "partner-built/brand-voice/skills/brand-voice-enforcement",
+      "description": "Apply existing brand voice guidelines to explicitly branded emails, proposals and social posts; aplicar voz de marca.",
+      "invocation": "automatic",
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "name": "guideline-generation",
+      "category": "communication",
+      "repo": "anthropics/knowledge-work-plugins",
+      "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859",
+      "path": "partner-built/brand-voice/skills/guideline-generation",
+      "description": "Extract brand voice guidelines from provided writing or transcripts; crear guía de tono de marca.",
+      "invocation": "automatic",
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "name": "impeccable",
+      "category": "design",
+      "repo": "pbakaus/impeccable",
+      "commit": "3c761b60f7ef4c27c8254692b7138b63ff9a90df",
+      "path": ".claude/skills/impeccable",
+      "description": "Design, refine, critique or polish human-oriented frontend UI, visual hierarchy, typography and design systems; diseño UI/UX, no generic AI aesthetics.",
+      "invocation": "automatic",
+      "agents": [
+        "claude",
+        "codex"
+      ],
+      "paths": {
+        "claude": ".claude/skills/impeccable",
+        "codex": ".agents/skills/impeccable"
+      }
+    },
+    {
+      "name": "elevenlabs-text-to-speech",
+      "category": "communication",
+      "repo": "elevenlabs/skills",
+      "commit": "0b96c4747da23706eb3dcd1a305f3424417d3c10",
+      "path": "text-to-speech",
+      "description": "ElevenLabs speech synthesis guidance when specifically requesting ElevenLabs or a voice app; voz humana y narración.",
+      "invocation": "automatic",
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "name": "elevenlabs-agents",
+      "category": "communication",
+      "repo": "elevenlabs/skills",
+      "commit": "0b96c4747da23706eb3dcd1a305f3424417d3c10",
+      "path": "agents",
+      "description": "Build an ElevenLabs conversational voice agent; asistentes de voz. Never publish or create remote resources without approval.",
+      "invocation": "automatic",
+      "agents": [
+        "claude",
+        "codex"
+      ]
+    }
+  ],
+  "referenceOnly": [
+    {
+      "repo": "aws/tools-for-devops-agent",
+      "commit": "27d4aa9b0a8bcd0026c581b48e3bc95cb62df082",
+      "reason": "Provider-specific AWS DevOps Agent runtime; not an interchangeable local skill bundle. Use within that runtime only."
+    }
+  ]
+}

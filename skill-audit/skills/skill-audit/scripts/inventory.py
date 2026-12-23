@@ -17,9 +17,11 @@ Use a glob or @source only when EVERY skill it covers appears in the context lis
 import argparse, difflib, fnmatch, json, os, re, sys, unicodedata
 from pathlib import Path
 
-DEFAULT_ROOTS = ["/mnt/skills", "~/.claude/skills", ".claude/skills", "~/.claude/plugins"]
+DEFAULT_ROOTS = ["/mnt/skills", "~/.claude/skills", ".claude/skills", "~/.claude/plugins",
+                 "~/.agents/skills", ".agents/skills", "~/.codex/skills", ".codex/skills"]
 SOURCE_RULES = [("/public/", "public"), ("/examples/", "examples"), ("/plugins/", "plugins"),
-                ("/user/", "user"), ("/private/", "private"), ("/.claude/skills", "claude-code")]
+                ("/user/", "user"), ("/private/", "private"), ("/.claude/skills", "claude-code"),
+                ("/.agents/skills", "codex"), ("/.codex/skills", "codex")]
 STOP = set("""a an the and or of to for in on with by from as is are be it its this that
 these those when whenever use used using user users skill skills any all your you their
 not do does don't so if then than into via per at even also only e g eg x y n via""".split())
@@ -79,7 +81,11 @@ def collect(roots):
         r = Path(os.path.expanduser(root))
         if not r.is_dir():
             continue
-        for sk in sorted(r.rglob("SKILL.md")):
+        # pathlib does not recurse into symlinked skill folders by default.
+        # Follow only directly linked skill folders, not arbitrary nested symlinks.
+        direct = {child / "SKILL.md" for child in r.iterdir()
+                  if child.is_dir() and (child / "SKILL.md").is_file()}
+        for sk in sorted(set(r.rglob("SKILL.md")) | direct):
             if any(p in ("node_modules", ".git") for p in sk.parts):
                 continue
             real = sk.resolve()
@@ -91,11 +97,16 @@ def collect(roots):
             fm = parse_yaml(raw)
             folder = sk.parent.name
             name = folder if ":" in folder else (fm.get("name") or folder)
+            codex_metadata = sk.parent / "agents/openai.yaml"
+            codex_explicit = False
+            if codex_metadata.is_file():
+                codex_explicit = bool(re.search(r"(?im)^\s*allow_implicit_invocation\s*:\s*false\b",
+                                                codex_metadata.read_text(errors="replace")))
             rows.append({
                 "name": name, "short": name.split(":")[-1], "folder": folder,
                 "source": source_of(str(sk)), "path": str(sk),
                 "description": " ".join(str(fm.get("description", "") or "").split()),
-                "user_invoked_only": str(fm.get("disable-model-invocation", "")).lower() == "true",
+                "user_invoked_only": str(fm.get("disable-model-invocation", "")).lower() == "true" or codex_explicit,
                 "argument_hint": str(fm.get("argument-hint", "") or ""),
                 "_fm": fm, "_has_fm": raw is not None, "_body": body,
             })

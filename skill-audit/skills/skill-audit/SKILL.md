@@ -46,8 +46,10 @@ in the context list.** Example skills are usually only partly enabled, so list t
 name. After the run, compare the script's `enabled` count with the length of the
 context list. If they differ, your shorthand over- or under-covered; fix the file and rerun.
 
-In Claude Code there's no context list: skip `--enabled-file`. Everything found in the
-Claude Code paths counts as installed. Per-surface paths are in `references/environments.md`.
+In Claude Code and Codex, prefer the runtime's advertised available skills. If there is no
+context list, restrict `--roots` to that agent's paths; disk presence means installed,
+not necessarily enabled. Per-surface paths are in `references/environments.md`.
+Do not mistake a pinned catalog entry or cached upstream file for an installed skill.
 
 ## 3. Run the inventory
 
@@ -80,6 +82,15 @@ name the gap ("no skill covers GitHub Actions"). That part will run on Claude's 
 knowledge.
 
 ## 5. Choose (up to 10)
+
+For automatic selection during planning or execution, use the smallest genuinely relevant set
+(usually 1–3). Respect explicit-only metadata on both agents. Reassess at each phase.
+Prefer the user's Frjr17 workflow over overlapping planning/execution skills, Impeccable for UI
+direction/refinement over redundant generic design guidance, and one primary writing-voice skill
+per draft. Choose purpose-specific support if necessary. A skill's absence, blocked scan or
+failure to trigger does not authorize installing another one or downloading new instructions.
+The user must authorize sensitive actions separately. Do not invoke run-all solely because
+several skills match.
 
 Recommend every skill that genuinely applies, up to **10**. Each must have a concrete
 reason tied to the task. A shared word ("plan", "pipeline") doesn't qualify. Missing a

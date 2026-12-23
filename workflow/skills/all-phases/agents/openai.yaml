@@ -1,0 +1,4 @@
+interface:
+  display_name: "all-phases"
+policy:
+  allow_implicit_invocation: false

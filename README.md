@@ -66,8 +66,63 @@ skill-audit/
 ```
 
 Frjr17Setup's `aiConfig.sh` links every `*/skills/*` folder here into `~/.claude/skills` and
-`~/.codex/skills`, so the skills keep their short names (`/phase`, not `/workflow:phase`).
+`~/.agents/skills`, so the skills keep their short names (`/phase`, not `/workflow:phase`).
 
 ## License
 
 MIT (or your choice — add a LICENSE file before publishing).
+
+## Curated third-party skills (Claude Code and Codex)
+
+`skills.lock.json` is the selection and version policy for engineering, DevOps,
+security, frontend and graphic design, copy editing and speech. It pins 48 individual
+skill entries to full upstream Git commits. The provider bundles are not installed
+wholesale. The AWS DevOps Agent runtime is cataloged for reference only. The existing
+Anthropic frontend-design plugin covers Claude Code; the native frontend-design entry
+is for Codex to avoid double installation.
+
+Requirements: Python 3.9+, Git, and [uv](https://docs.astral.sh/uv/) (provides uvx).
+Run on your workstation, or let Frjr17Setup's `aiConfig.sh` invoke it:
+
+```bash
+python3 scripts/sync-skills.py
+```
+
+The installer retrieves pinned skill folders from public GitHub using HTTPS, rejects
+unsafe archive paths and symlinks, and applies the pinned Cisco AI Skill Scanner
+(static and behavioral analysis, MEDIUM or above blocks installation). It does
+not execute upstream scripts, plugin hooks, install entire plugins, or grant their
+tool permissions. It creates native SKILL.md adapters with relevant English/Spanish
+descriptions and separate upstream instructions/resources. Upstream explicit-only
+skill restrictions are preserved in Claude Code and Codex. Existing user-installed
+skills are not overwritten. A missing scanner, failed download or failed scan leaves
+those entries disabled; other first-party skills remain usable.
+
+A new agent session discovers the enabled adapters and selects them by description.
+A plan records relevant skills per phase, and execution reassesses the selection.
+Skills do not authorize external writes, deployments, network transfers, package
+installation or paid API calls. Tools and service credentials may be needed when a
+skill is actually invoked; unsupported provider-specific dependencies are not silently
+installed. The scanner is a gate, not a guarantee of correctness or safety. Review
+the sources and any blocked findings before approving changes to the catalog.
+
+- User install: `~/.claude/skills` and `~/.agents/skills`.
+- Project/cloud setup: `python3 scripts/sync-skills.py --project /path/to/repo --include-custom`.
+  This also links first-party skills into Codex; Claude uses the Frjr17 marketplace.
+  Run before starting an agent session and exclude generated project skill links from
+  commits (use the repository's local git exclude or gitignore policy).
+- Scan results: `~/.local/share/Frjr17Skills-external/<scope>/reports/`.
+  `--agent claude` or `--agent codex` limits the sync. `--scanner /path/to/skill-scanner`
+  lets an administrator use a trusted local scanner instead of the pinned uvx tool.
+- Sync is repeatable: managed links are rebuilt and rescanned; removed or blocked entries
+  become undiscoverable. Unrelated links/directories are preserved. The first sync downloads
+  the scanner and upstream source repositories and may take a while.
+- Updates are deliberate: review the upstream diff, change the full commit pin, and resync.
+  No automatic updates to unreviewed revisions. Upstream sources retain their own licenses;
+  the catalog does not re-publish their content.
+- Test the installer without external services:
+  `python3 -m unittest discover -s tests -v`.
+
+See [the Agent Skills specification](https://agentskills.io/), [Claude Code skill docs](https://code.claude.com/docs/en/skills),
+[Codex skill evaluation guidance](https://developers.openai.com/blog/eval-skills) and
+[Cisco scanner results/exit codes](https://cisco-ai-defense.github.io/docs/skill-scanner/results-and-tuning).
