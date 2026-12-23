@@ -39,6 +39,8 @@ class SkillSyncTests(unittest.TestCase):
             "allowed-tools: Bash\n---\nRead the local reference.\n")
         (skill / "references").mkdir()
         (skill / "references/guide.md").write_text("Reference text.\n")
+        # Some upstream repositories exclude native skills from ZIP exports.
+        (self.source / ".gitattributes").write_text("/skills export-ignore\n")
         self.git("add", ".")
         self.git("commit", "-qm", "Fixture")
         self.entry = {"name": "demo", "repo": "example/demo",
@@ -78,10 +80,24 @@ class SkillSyncTests(unittest.TestCase):
         self.assertEqual(self.install(), 0)
         manual = self.roots["claude"] / "unrelated"
         manual.mkdir()
-        self.assertEqual(self.install("/bin/false"), 1)
+        scanner = self.base / "scanner"
+        scanner.write_text('#!/bin/sh\n[ "$1" = "--help" ]\n')
+        scanner.chmod(0o755)
+        self.assertEqual(self.install(str(scanner)), 1)
         self.assertFalse((self.roots["claude"] / "demo").is_symlink())
         self.assertFalse((self.roots["codex"] / "demo").is_symlink())
         self.assertTrue(manual.is_dir())
+
+    def test_scanner_preflight_failure_does_not_fetch_or_scan_each_skill(self):
+        with patch.object(sync, "fetch_commit") as fetch:
+            self.assertEqual(sync.install(self.manifest, self.cache, self.roots, "/bin/false"), 1)
+            fetch.assert_not_called()
+
+    def test_scanner_uses_compatible_python(self):
+        with patch.object(sync.shutil, "which", return_value="/usr/bin/uvx"):
+            self.assertEqual(sync.scanner_command(self.manifest, None),
+                             ["/usr/bin/uvx", "--python", "3.12", "--from",
+                              "cisco-ai-skill-scanner==2.3.4", "skill-scanner"])
 
     def test_unmanaged_collision_preserved(self):
         manual = self.roots["claude"] / "demo"

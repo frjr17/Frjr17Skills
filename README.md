@@ -82,6 +82,9 @@ Anthropic frontend-design plugin covers Claude Code; the native frontend-design 
 is for Codex to avoid double installation.
 
 Requirements: Python 3.9+, Git, and [uv](https://docs.astral.sh/uv/) (provides uvx).
+The scanner runs under Python 3.12 through uvx, independent of the workstation's
+system Python. uv may download this interpreter if necessary. Scanner startup is
+checked once before beginning skill downloads.
 Run on your workstation, or let Frjr17Setup's `aiConfig.sh` invoke it:
 
 ```bash
